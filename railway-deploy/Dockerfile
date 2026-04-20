@@ -1,11 +1,8 @@
 FROM tomcat:9.0
 
-# Remove default apps
 RUN rm -rf /usr/local/tomcat/webapps/*
 
-# Copy your app
 COPY ROOT.war /usr/local/tomcat/webapps/
 
-EXPOSE 8080
-
-CMD ["catalina.sh", "run"]
+# Change Tomcat port to Railway PORT
+CMD sed -i "s/8080/${PORT}/g" /usr/local/tomcat/conf/server.xml && catalina.sh run
